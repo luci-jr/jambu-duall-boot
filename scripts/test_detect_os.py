@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Testes unitários para o motor de detecção do Nexus Dual Boot
+Testes unitários para o motor de detecção do Jambu Dual Boot
 """
 import unittest
 import sys

@@ -1,15 +1,15 @@
 @echo off
 :: ==============================================================================
-:: ◈ NEXUS DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI (Windows)
+:: ◈ JAMBU DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI (Windows)
 :: Permite testar o seletor visual no seu PC real antes de instalar no disco.
 :: ==============================================================================
 chcp 65001 >nul
 cls
 echo ==========================================================
-echo   ◈ NEXUS DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI
+echo   ◈ JAMBU DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI
 echo ==========================================================
 echo.
-echo Este script copia o Nexus Dual Boot para um pendrive FAT32.
+echo Este script copia o Jambu Dual Boot para um pendrive FAT32.
 echo Voce podera reiniciar o PC, apertar F12 (Boot Menu) e testar
 echo na tela real do seu monitor sem risco algum ao seu disco!
 echo.
@@ -40,6 +40,6 @@ echo Como testar:
 echo 1. Reinicie seu computador.
 echo 2. Pressione a tecla de Boot Menu (geralmente F12, F11, F8 ou F2).
 echo 3. Selecione o seu pendrive na lista UEFI.
-echo 4. O Nexus Dual Boot vai carregar com o tema Nanquim no seu monitor!
+echo 4. O Jambu Dual Boot vai carregar com o tema Nanquim no seu monitor!
 echo.
 pause

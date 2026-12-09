@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI (Live USB)
+# ◈ JAMBU DUAL BOOT ◈ — Criador de Pendrive de Teste UEFI (Live USB)
 # Permite testar o seletor visual no seu PC real antes de instalar no disco.
 # ==============================================================================
 set -euo pipefail
@@ -15,9 +15,9 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 echo -e "${BLUE}==========================================================${NC}"
-echo -e "${BLUE}  ◈ NEXUS DUAL BOOT ◈ — Criador de Pendrive de Teste${NC}"
+echo -e "${BLUE}  ◈ JAMBU DUAL BOOT ◈ — Criador de Pendrive de Teste${NC}"
 echo -e "${BLUE}==========================================================${NC}"
-echo -e "\n${CYAN}Este script copia o Nexus Dual Boot para um pendrive FAT32.${NC}"
+echo -e "\n${CYAN}Este script copia o Jambu Dual Boot para um pendrive FAT32.${NC}"
 echo -e "Você poderá reiniciar o PC, apertar F12 (Boot Menu) e testar"
 echo -e "na tela real do seu monitor sem risco algum ao seu disco!\n"
 
@@ -49,5 +49,5 @@ echo -e "Como testar:"
 echo -e "1. Reinicie seu computador."
 echo -e "2. Pressione a tecla de Boot Menu da sua placa-mãe (geralmente F12, F11, F8 ou F2)."
 echo -e "3. Selecione o seu pendrive na lista UEFI."
-echo -e "4. O Nexus Dual Boot vai carregar com o tema Nanquim no seu monitor!"
+echo -e "4. O Jambu Dual Boot vai carregar com o tema Nanquim no seu monitor!"
 echo -e "5. Ao terminar, basta desligar ou reiniciar normalmente.\n"

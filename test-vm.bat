@@ -1,6 +1,6 @@
 @echo off
 :: ==============================================================================
-:: ◈ NEXUS DUAL BOOT ◈ — Simulador Visual em VM para Windows (QEMU + OVMF)
+:: ◈ JAMBU DUAL BOOT ◈ — Simulador Visual em VM para Windows (QEMU + OVMF)
 :: Testa a tela, resolução nativa, wallpaper e ícones sem instalar nada no PC.
 :: ==============================================================================
 chcp 65001 >nul
@@ -9,10 +9,10 @@ setlocal enabledelayedexpansion
 
 set SCRIPT_DIR=%~dp0
 set VM_DIR=%SCRIPT_DIR%vm
-set TEMP_VARS=%TEMP%\OVMF_VARS_nexus_%RANDOM%.fd
+set TEMP_VARS=%TEMP%\OVMF_VARS_jambu_%RANDOM%.fd
 
 echo ==========================================================
-echo   ◈ NEXUS DUAL BOOT ◈ — Simulador Visual UEFI (Windows)
+echo   ◈ JAMBU DUAL BOOT ◈ — Simulador Visual UEFI (Windows)
 echo ==========================================================
 echo.
 
@@ -37,7 +37,7 @@ if not defined QEMU_BIN (
 if not defined QEMU_BIN (
     echo [-] O QEMU não foi encontrado instalado no seu Windows.
     echo.
-    echo   Como você deseja testar o Nexus Dual Boot agora?
+    echo   Como você deseja testar o Jambu Dual Boot agora?
     echo.
     echo   [1] Instalar o QEMU automaticamente via winget (1 clique)
     echo   [2] Abrir Simulador Interativo Web (preview-theme.html - Zero instalação)
@@ -96,7 +96,7 @@ echo   Feche a janela do QEMU quando quiser encerrar o teste.
 echo ==========================================================
 echo.
 
-"%QEMU_BIN%" -name "Nexus Dual Boot - Simulador Visual" ^
+"%QEMU_BIN%" -name "Jambu Dual Boot - Simulador Visual" ^
   -machine q35 -accel tcg -m 512 -smp 2 ^
   -drive if=pflash,format=raw,readonly=on,file="%VM_DIR%\OVMF_CODE.fd" ^
   -drive if=pflash,format=raw,file="%TEMP_VARS%" ^

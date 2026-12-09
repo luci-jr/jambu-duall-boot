@@ -6,7 +6,7 @@
 
 # Jambu Dual Boot
 
-### *Seletor de Boot UEFI Universal, Seguro e Estilizado em Estética Oriental Nanquim (Sumi-e) para o Jambu Ecosystem*
+### *Seletor de Boot UEFI Universal, Seguro e Estilizado em Estética Oriental Nanquim (Sumi-e) para Linux & Windows*
 
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)
 [![Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
@@ -110,10 +110,10 @@ jambu-duall-boot/
 ├── refind_x64.efi       # Binário oficial x86_64 do motor de boot
 ├── README.md            # Documentação técnica e operacional
 ├── docs/assets/         # Assets visuais da documentação e branding
-│   ├── jambu_logo.png   # Logo oficial do ecossistema
+│   ├── jambu_logo.png   # Logo oficial do projeto
 │   └── profile-card.png # Card executivo do desenvolvedor
 └── theme/               # Assets visuais exclusivos em Nanquim (Sumi-e)
-    ├── jambu.png        # Ícone oficial de alta fidelidade do Jambu Ecosystem
+    ├── jambu.png        # Ícone oficial em estética Nanquim (Sumi-e)
     └── nanquim/
         ├── background/  # Wallpaper oficial em alta definição
         │   └── background.png

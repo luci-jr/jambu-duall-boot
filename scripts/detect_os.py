@@ -212,7 +212,7 @@ def scan_all_os(esp_dir):
 def generate_refind_conf(resolution, systems, out_file):
     lines = [
         "# ==============================================================================",
-        "# ◈ JAMBU DUAL BOOT ◈ — Seletor UEFI Oficial (Jambu Ecosystem)",
+        "# ◈ JAMBU DUAL BOOT ◈ — Seletor UEFI Universal (Estética Nanquim Sumi-e)",
         f"# Resolução: {resolution} | Timeout: 0 (Aguardando seleção manual)",
         "# Tema Ativo: Nanquim (Sumi-e Zen) — Multi-Distro & Windows Auto-Discovery",
         "# ==============================================================================",

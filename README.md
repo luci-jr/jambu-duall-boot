@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="theme/jambu.png" alt="Jambu Logo" width="180" />
+<img src="theme/jambu.png?v=2" alt="Jambu Logo" width="180" />
 
 # Jambu Dual Boot
 

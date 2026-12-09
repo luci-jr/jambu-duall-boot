@@ -2,11 +2,11 @@
 
 <div align="center">
 
-<img src="theme/nexus.png" alt="Nexus Logo" width="110" />
+<img src="theme/jambu.png" alt="Jambu Logo" width="110" />
 
-# Nexus Dual Boot
+# Jambu Dual Boot
 
-### *Seletor de Boot UEFI Universal, Seguro e Estilizado em Estética Oriental Nanquim (Sumi-e) para o Nexus Ecosystem*
+### *Seletor de Boot UEFI Universal, Seguro e Estilizado em Estética Oriental Nanquim (Sumi-e) para o Jambu Ecosystem*
 
 [![Linux Multi-Distro](https://img.shields.io/badge/OS-Linux%20Multi--Distro-E95420?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/luci-jr)
 [![Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://microsoft.com)
@@ -55,14 +55,14 @@ Se tu usas dual-boot no dia a dia, conheces bem essa frustração: tu investes e
 
 ### ✨ A Ideia de Criação: Elegância Visual com Blindagem de Engenharia
 
-O **Nexus Dual Boot** nasceu para transformar o ritual diário de ligar a máquina em uma experiência de alta classe, calma e sobriedade técnica:
+O **Jambu Dual Boot** nasceu para transformar o ritual diário de ligar a máquina em uma experiência de alta classe, calma e sobriedade técnica:
 
 * 🎨 **Estética Zen em Nanquim (Sumi-e):** Uma tela limpa, com contraste harmônico, wallpaper artístico em alta definição e ícones caligráficos desenhados sob medida para cada sistema operacional.
 * 🖥️ **Resolução Nativa Sem Distorção:** Renderização direta em 1080p Full HD e Ultrawide (2560x1080), sem borrões ou fontes esticadas.
 * ⏱️ **Tempo do Desenvolvedor (`timeout 0`):** O seletor espera pacientemente pela tua decisão manual. Pressiona `Enter` apenas quando estiveres pronto.
-* 🛡️ **Handoff Seguro (Zero Conflito com Kernels):** Em vez de tentar gerenciar kernels diretamente, o Nexus atua como um despachante visual de elite e repassa o controle para os inicializadores assinados oficiais (`shimx64.efi` e `bootmgfw.efi`). Atualizações de SO acontecem normalmente sem risco de corrupção.
+* 🛡️ **Handoff Seguro (Zero Conflito com Kernels):** Em vez de tentar gerenciar kernels diretamente, o Jambu atua como um despachante visual de elite e repassa o controle para os inicializadores assinados oficiais (`shimx64.efi` e `bootmgfw.efi`). Atualizações de SO acontecem normalmente sem risco de corrupção.
 
-| O GRUB Feião Tradicional ❌ | Nexus Dual Boot (Nanquim Zen) ✅ |
+| O GRUB Feião Tradicional ❌ | Jambu Dual Boot (Nanquim Zen) ✅ |
 | :--- | :--- |
 | 🪟 Texto serrilhado e resolução esticada (800x600) | 💎 **Resolução nativa 1080p e Ultrawide 2560x1080 cristalina** |
 | 🏃‍♂️ Contagem regressiva afobada que inicia o SO errado | 🧘‍♂️ **`timeout 0`: espera tua seleção sem pressa alguma** |
@@ -77,12 +77,12 @@ O **Nexus Dual Boot** nasceu para transformar o ritual diário de ligar a máqui
 ## 🎯 Pilares de Engenharia e Blindagem
 
 1. 🛡️ **Blindado Contra Atualizações de Kernel (Handoff UEFI Seguro):**
-   * O Nexus Dual Boot atua como um despachante UEFI de alto nível. Ele **não carrega kernels diretamente**.
+   * O Jambu Dual Boot atua como um despachante UEFI de alto nível. Ele **não carrega kernels diretamente**.
    * Ele delega a execução diretamente para o inicializador oficial da tua distribuição (`shimx64.efi`, `grubx64.efi` ou `systemd-bootx64.efi`).
-   * Quando tu rodas `apt upgrade`, `dnf update` ou `pacman -Syu` e o kernel é atualizado, o GRUB/loader interno da distro recompila suas configurações normalmente. **O Nexus Dual Boot continua funcionando perfeitamente sem quebras**.
+   * Quando tu rodas `apt upgrade`, `dnf update` ou `pacman -Syu` e o kernel é atualizado, o GRUB/loader interno da distro recompila suas configurações normalmente. **O Jambu Dual Boot continua funcionando perfeitamente sem quebras**.
 
-2. 🔒 **Blindado Contra o Windows Update (Nexus Boot Guard):**
-   * Um serviço leve do systemd (`nexus-boot-guard.service`) monitora o estado da NVRAM a cada boot. Se uma atualização do Windows tentar colocar o "Windows Boot Manager" como prioritário, o Nexus restaura a ordem de boot automaticamente.
+2. 🔒 **Blindado Contra o Windows Update (Jambu Boot Guard):**
+   * Um serviço leve do systemd (`jambu-boot-guard.service`) monitora o estado da NVRAM a cada boot. Se uma atualização do Windows tentar colocar o "Windows Boot Manager" como prioritário, o Jambu restaura a ordem de boot automaticamente.
    * Cópia de contingência registrada em `/EFI/BOOT/BOOTX64.EFI` para imunidade caso a placa-mãe sofra reset de NVRAM/CMOS.
 
 3. ⏳ **Sem Boot Afobado (`timeout 0`):**
@@ -92,7 +92,7 @@ O **Nexus Dual Boot** nasceu para transformar o ritual diário de ligar a máqui
    * O motor `auto-setup.sh` escaneia a partição EFI em busca de qualquer sistema operacional instalado e gera o `refind.conf` sob medida com ícones em estilo caligráfico nanquim.
 
 5. 📦 **Isolamento Total na Partição ESP:**
-   * Instalado no diretório dedicado `/boot/efi/EFI/nexus-duall-boot/`. Nenhum arquivo do Windows ou da tua distribuição é sobrescrito ou danificado.
+   * Instalado no diretório dedicado `/boot/efi/EFI/jambu-duall-boot/`. Nenhum arquivo do Windows ou da tua distribuição é sobrescrito ou danificado.
 
 <div align="right"><a href="#readme-top"><img src="https://img.shields.io/badge/▲-Topo-24292e?style=flat-square" alt="Topo" /></a></div>
 
@@ -101,7 +101,7 @@ O **Nexus Dual Boot** nasceu para transformar o ritual diário de ligar a máqui
 ## 📂 Estrutura do Projeto
 
 ```text
-nexus-duall-boot/
+jambu-duall-boot/
 ├── auto-setup.sh        # Motor de auto-discovery de SOs e gerador de configuração
 ├── install.sh           # Instalador universal seguro (multi-distro)
 ├── uninstall.sh         # Desinstalador seguro com restauração do estado original
@@ -110,10 +110,10 @@ nexus-duall-boot/
 ├── refind_x64.efi       # Binário oficial x86_64 do motor de boot
 ├── README.md            # Documentação técnica e operacional
 ├── docs/assets/         # Assets visuais da documentação e branding
-│   ├── nexus_logo.png   # Logo oficial do ecossistema
+│   ├── jambu_logo.png   # Logo oficial do ecossistema
 │   └── profile-card.png # Card executivo do desenvolvedor
 └── theme/               # Assets visuais exclusivos em Nanquim (Sumi-e)
-    ├── nexus.png        # Ícone oficial de alta fidelidade do Nexus Ecosystem
+    ├── jambu.png        # Ícone oficial de alta fidelidade do Jambu Ecosystem
     └── nanquim/
         ├── background/  # Wallpaper oficial em alta definição
         │   └── background.png
@@ -186,7 +186,7 @@ Valide a interface, proporções e navegação com a mesma fidelidade antes de t
 
 #### 🪟 No Windows (10 ou 11):
 Clique com o botão direito em `install-windows.bat` e selecione **"Executar como Administrador"**.  
-O instalador copia o tema isolado para a partição EFI e registra o Nexus Dual Boot na NVRAM. Quando você instalar qualquer distribuição Linux posteriormente, o Nexus já a reconhece automaticamente!
+O instalador copia o tema isolado para a partição EFI e registra o Jambu Dual Boot na NVRAM. Quando você instalar qualquer distribuição Linux posteriormente, o Jambu já a reconhece automaticamente!
 
 #### 🐧 No Linux:
 1. Detecte sua resolução nativa e distribuições instaladas:

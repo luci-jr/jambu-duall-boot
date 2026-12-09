@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Motor de Detecção Profunda de SOs e Versões
+# ◈ JAMBU DUAL BOOT ◈ — Motor de Detecção Profunda de SOs e Versões
 # Detecta Ubuntu 22.04/24.04/26.04, Fedora, CachyOS, Arch, Mint, Pop!_OS, Debian
 # Detecta Windows 10/11 Pro/Home e compila o refind.conf de alta fidelidade
 # ==============================================================================
@@ -212,7 +212,7 @@ def scan_all_os(esp_dir):
 def generate_refind_conf(resolution, systems, out_file):
     lines = [
         "# ==============================================================================",
-        "# ◈ NEXUS DUAL BOOT ◈ — Seletor UEFI Oficial (Nexus Ecosystem)",
+        "# ◈ JAMBU DUAL BOOT ◈ — Seletor UEFI Oficial (Jambu Ecosystem)",
         f"# Resolução: {resolution} | Timeout: 0 (Aguardando seleção manual)",
         "# Tema Ativo: Nanquim (Sumi-e Zen) — Multi-Distro & Windows Auto-Discovery",
         "# ==============================================================================",

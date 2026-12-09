@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Instalador Universal Seguro (UEFI & Multi-Distro)
+# ◈ JAMBU DUAL BOOT ◈ — Instalador Universal Seguro (UEFI & Multi-Distro)
 # Suporta: Ubuntu, Fedora, CachyOS, Arch, Mint, Pop!_OS, Debian e Windows
 # Blindado contra atualizações de Kernel e sobrescrita de Bootloader pelo Windows
 # ==============================================================================
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DIR_NAME="nexus-duall-boot"
+TARGET_DIR_NAME="jambu-duall-boot"
 
 # Cores do terminal
 GREEN='\033[0;32m'
@@ -24,7 +24,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 echo -e "${BLUE}==========================================================${NC}"
-echo -e "${BLUE}  ◈ NEXUS DUAL BOOT ◈ — Instalador de Produção UEFI${NC}"
+echo -e "${BLUE}  ◈ JAMBU DUAL BOOT ◈ — Instalador de Produção UEFI${NC}"
 echo -e "${BLUE}==========================================================${NC}"
 
 # 1. Localização Inteligente da Partição EFI (ESP)
@@ -105,19 +105,19 @@ echo -e "  [+] Binário UEFI rEFInd: ${CYAN}${REFIND_BIN}${NC}"
 
 # 3. Backup de Segurança do Estado Anterior
 echo -e "\n${GREEN}[3/6] Criando backup de segurança da instalação anterior...${NC}"
-BACKUP_BASE="${SUDO_USER:+/home/$SUDO_USER/.local/share/nexus-duall-boot/backups}"
-BACKUP_BASE="${BACKUP_BASE:-/var/backups/nexus-duall-boot}"
-BACKUP_DIR="${BACKUP_BASE}/nexus-backup-$(date +%Y%m%d_%H%M%S)"
+BACKUP_BASE="${SUDO_USER:+/home/$SUDO_USER/.local/share/jambu-duall-boot/backups}"
+BACKUP_BASE="${BACKUP_BASE:-/var/backups/jambu-duall-boot}"
+BACKUP_DIR="${BACKUP_BASE}/jambu-backup-$(date +%Y%m%d_%H%M%S)"
 if [[ -d "${TARGET_DIR}" ]]; then
     mkdir -p "${BACKUP_DIR}"
     cp -rf "${TARGET_DIR}" "${BACKUP_DIR}/"
     echo -e "  [+] Backup da instalação anterior salvo fora da ESP em: ${CYAN}${BACKUP_DIR}${NC}"
 else
-    echo -e "  [+] Nenhuma instalação anterior do Nexus Dual Boot encontrada. Prosseguindo."
+    echo -e "  [+] Nenhuma instalação anterior do Jambu Dual Boot encontrada. Prosseguindo."
 fi
 
 # 4. Instalação e Sincronização de Arquivos
-echo -e "\n${GREEN}[4/6] Instalando Nexus Dual Boot na partição EFI...${NC}"
+echo -e "\n${GREEN}[4/6] Instalando Jambu Dual Boot na partição EFI...${NC}"
 mkdir -p "${TARGET_DIR}/theme"
 
 # Copia binário oficial
@@ -147,19 +147,19 @@ fi
 
 echo -e "  [+] Disco físico: ${CYAN}${DISK_PATH}${NC} (Partição ESP: ${CYAN}${PART_NUM}${NC})"
 
-# Remove entradas anteriores do Nexus Dual Boot para evitar poluição da NVRAM
-EXISTING_BOOT_ENTRIES=$(efibootmgr | grep -i "Nexus Dual Boot" | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
+# Remove entradas anteriores do Jambu/Nexus Dual Boot para evitar poluição da NVRAM
+EXISTING_BOOT_ENTRIES=$(efibootmgr | grep -iE "Jambu Dual Boot|Nexus Dual Boot" | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
 for bnum in ${EXISTING_BOOT_ENTRIES}; do
     echo -e "  [*] Removendo entrada antiga Boot${bnum}..."
     efibootmgr -b "${bnum}" -B >/dev/null 2>&1 || true
 done
 
 # Cria nova entrada prioritária
-echo -e "  [*] Criando nova entrada UEFI 'Nexus Dual Boot'..."
-efibootmgr --create     --disk "${DISK_PATH}"     --part "${PART_NUM}"     --label "Nexus Dual Boot"     --loader "\\EFI\\${TARGET_DIR_NAME}\\refind_x64.efi" >/dev/null
+echo -e "  [*] Criando nova entrada UEFI 'Jambu Dual Boot'..."
+efibootmgr --create     --disk "${DISK_PATH}"     --part "${PART_NUM}"     --label "Jambu Dual Boot"     --loader "\\EFI\\${TARGET_DIR_NAME}\\refind_x64.efi" >/dev/null
 
 # Obtém o novo BootNumber criado e coloca como primeiro da BootOrder
-NEW_BOOT_NUM=$(efibootmgr | grep -i "Nexus Dual Boot" | head -n1 | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
+NEW_BOOT_NUM=$(efibootmgr | grep -i "Jambu Dual Boot" | head -n1 | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
 if [[ -n "${NEW_BOOT_NUM}" ]]; then
     CURRENT_ORDER=$(efibootmgr | grep -i "BootOrder:" | awk '{print $2}')
     CLEAN_ORDER=$(echo "${CURRENT_ORDER}" | tr ',' '\n' | grep -v -i "^${NEW_BOOT_NUM}$" | tr '\n' ',' | sed 's/,$//')
@@ -169,25 +169,29 @@ if [[ -n "${NEW_BOOT_NUM}" ]]; then
 fi
 
 # 6. Blindagem Contra Sobrescrita pelo Windows Update (Boot Guard Service)
-echo -e "\n${GREEN}[6/6] Instalando proteção de persistência (Nexus Boot Guard)...${NC}"
+echo -e "\n${GREEN}[6/6] Instalando proteção de persistência (Jambu Boot Guard)...${NC}"
 if command -v systemctl >/dev/null 2>&1; then
-    cat > /etc/systemd/system/nexus-boot-guard.service <<'GUARD_EOF'
+    if [[ -f /etc/systemd/system/nexus-boot-guard.service ]]; then
+        systemctl disable nexus-boot-guard.service >/dev/null 2>&1 || true
+        rm -f /etc/systemd/system/nexus-boot-guard.service
+    fi
+    cat > /etc/systemd/system/jambu-boot-guard.service <<'GUARD_EOF'
 [Unit]
-Description=Nexus Dual Boot — BootOrder Guard
+Description=Jambu Dual Boot — BootOrder Guard
 After=local-fs.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/bash -c 'NEXUS_NUM=$(efibootmgr | grep -i "Nexus Dual Boot" | head -n1 | sed -E "s/Boot([0-9A-Fa-f]+).*/\\1/"); if [ -n "$NEXUS_NUM" ]; then CUR=$(efibootmgr | grep "BootOrder:" | awk "{print \$2}"); if [[ "$CUR" != "$NEXUS_NUM"* ]]; then ORDER="$NEXUS_NUM,$(echo "$CUR" | tr "," "\n" | grep -v "^$NEXUS_NUM$" | tr "\n" "," | sed "s/,$//")"; efibootmgr -o "$ORDER" >/dev/null 2>&1; fi; fi'
+ExecStart=/bin/bash -c 'JAMBU_NUM=$(efibootmgr | grep -i "Jambu Dual Boot" | head -n1 | sed -E "s/Boot([0-9A-Fa-f]+).*/\\1/"); if [ -n "$JAMBU_NUM" ]; then CUR=$(efibootmgr | grep "BootOrder:" | awk "{print \$2}"); if [[ "$CUR" != "$JAMBU_NUM"* ]]; then ORDER="$JAMBU_NUM,$(echo "$CUR" | tr "," "\n" | grep -v "^$JAMBU_NUM$" | tr "\n" "," | sed "s/,$//")"; efibootmgr -o "$ORDER" >/dev/null 2>&1; fi; fi'
 
 [Install]
 WantedBy=multi-user.target
 GUARD_EOF
 
     systemctl daemon-reload
-    systemctl enable nexus-boot-guard.service >/dev/null 2>&1 || true
-    echo -e "  [+] Serviço systemd ${CYAN}nexus-boot-guard.service${NC} ativado com sucesso!"
-    echo -e "      (Garante que o Windows Update nunca desloque o Nexus da 1ª posição)"
+    systemctl enable jambu-boot-guard.service >/dev/null 2>&1 || true
+    echo -e "  [+] Serviço systemd ${CYAN}jambu-boot-guard.service${NC} ativado com sucesso!"
+    echo -e "      (Garante que o Windows Update nunca desloque o Jambu da 1ª posição)"
 fi
 
 # Fallback opcional UEFI (cópia para EFI/BOOT/BOOTX64.EFI)
@@ -200,8 +204,8 @@ echo -e "  [+] Fallback UEFI padrão atualizado (${ESP_MOUNT}/EFI/BOOT/BOOTX64.E
 # 7. Silenciamento Automático do GRUB (Transição Direta sem Tela Azul)
 if [[ -f "/etc/default/grub" ]] && command -v update-grub >/dev/null 2>&1; then
     echo -e "\n${GREEN}[7/7] Configurando transição direta do Linux (silenciando tela azul do GRUB)...${NC}"
-    if [[ ! -f "/etc/default/grub.nexus-orig" ]]; then
-        cp -f "/etc/default/grub" "/etc/default/grub.nexus-orig"
+    if [[ ! -f "/etc/default/grub.jambu-orig" && ! -f "/etc/default/grub.nexus-orig" ]]; then
+        cp -f "/etc/default/grub" "/etc/default/grub.jambu-orig"
     fi
     sed -i 's/^GRUB_TIMEOUT=.*/GRUB_TIMEOUT=0/' /etc/default/grub
     if grep -q "^GRUB_TIMEOUT_STYLE=" /etc/default/grub; then
@@ -234,7 +238,7 @@ echo -e "${BLUE}==========================================================${NC}"
 echo -e "Resumo da proteção aplicada:"
 echo -e " 1. ${GREEN}Imunidade a Atualizações de Kernel:${NC} O boot ocorre via handoff oficial"
 echo -e "    para o shim/loader da distribuição, mantendo o kernel sempre atualizado sem quebras."
-echo -e " 2. ${GREEN}Imunidade ao Windows Update:${NC} O Nexus Boot Guard e o fallback UEFI"
-echo -e "    garantem que a máquina sempre inicialize pelo Nexus Dual Boot."
+echo -e " 2. ${GREEN}Imunidade ao Windows Update:${NC} O Jambu Boot Guard e o fallback UEFI"
+echo -e "    garantem que a máquina sempre inicialize pelo Jambu Dual Boot."
 echo -e " 3. ${GREEN}Desinstalação Reversível:${NC} Execute ${YELLOW}sudo bash uninstall.sh${NC} a qualquer momento."
 echo -e "=========================================================="

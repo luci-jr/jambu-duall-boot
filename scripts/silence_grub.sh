@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Silenciador de GRUB para Transição Direta
+# ◈ JAMBU DUAL BOOT ◈ — Silenciador de GRUB para Transição Direta
 # ==============================================================================
 set -euo pipefail
 
@@ -17,9 +17,9 @@ if [[ ! -f "$GRUB_FILE" ]]; then
 fi
 
 # Backup original
-if [[ ! -f "${GRUB_FILE}.nexus-orig" ]]; then
-    cp -f "$GRUB_FILE" "${GRUB_FILE}.nexus-orig"
-    echo "[+] Backup de segurança criado em ${GRUB_FILE}.nexus-orig"
+if [[ ! -f "${GRUB_FILE}.jambu-orig" && ! -f "${GRUB_FILE}.nexus-orig" ]]; then
+    cp -f "$GRUB_FILE" "${GRUB_FILE}.jambu-orig"
+    echo "[+] Backup de segurança criado em ${GRUB_FILE}.jambu-orig"
 fi
 
 # Ajustar timeout e ocultar menu

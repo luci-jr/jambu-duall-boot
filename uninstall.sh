@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Script de Desinstalação e Limpeza Segura
+# ◈ JAMBU DUAL BOOT ◈ — Script de Desinstalação e Limpeza Segura
 # Restaura o estado original do sistema operacional e da partição EFI
 # ==============================================================================
 set -euo pipefail
@@ -13,7 +13,8 @@ for candidate in "/boot/efi" "/efi" "/boot/EFI" "/boot"; do
     fi
 done
 
-TARGET_DIR="${ESP_MOUNT}/EFI/nexus-duall-boot"
+TARGET_DIR="${ESP_MOUNT}/EFI/jambu-duall-boot"
+LEGACY_DIR="${ESP_MOUNT}/EFI/nexus-duall-boot"
 
 # Cores
 GREEN='\033[0;32m'
@@ -29,23 +30,25 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 echo -e "${BLUE}==========================================================${NC}"
-echo -e "${BLUE}  ◈ NEXUS DUAL BOOT ◈ — Desinstalador e Restauração${NC}"
+echo -e "${BLUE}  ◈ JAMBU DUAL BOOT ◈ — Desinstalador e Restauração${NC}"
 echo -e "${BLUE}==========================================================${NC}"
 
-# 1. Desativar e remover o serviço de proteção (Nexus Boot Guard)
+# 1. Desativar e remover o serviço de proteção (Jambu Boot Guard)
 if command -v systemctl >/dev/null 2>&1; then
-    if systemctl is-enabled nexus-boot-guard.service >/dev/null 2>&1 || [[ -f /etc/systemd/system/nexus-boot-guard.service ]]; then
-        echo -e "[*] Desativando e removendo nexus-boot-guard.service..."
-        systemctl disable nexus-boot-guard.service >/dev/null 2>&1 || true
-        rm -f /etc/systemd/system/nexus-boot-guard.service
-        systemctl daemon-reload
-        echo -e "  [+] Serviço de persistência removido."
-    fi
+    for svc in jambu-boot-guard.service nexus-boot-guard.service; do
+        if systemctl is-enabled "${svc}" >/dev/null 2>&1 || [[ -f "/etc/systemd/system/${svc}" ]]; then
+            echo -e "[*] Desativando e removendo ${svc}..."
+            systemctl disable "${svc}" >/dev/null 2>&1 || true
+            rm -f "/etc/systemd/system/${svc}"
+            systemctl daemon-reload
+            echo -e "  [+] Serviço de persistência removido."
+        fi
+    done
 fi
 
 # 2. Remover entradas UEFI da placa-mãe via efibootmgr
 if command -v efibootmgr >/dev/null 2>&1; then
-    EXISTING_BOOT_ENTRIES=$(efibootmgr | grep -iE "Nexus Dual Boot|rEFInd Boot Manager" | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
+    EXISTING_BOOT_ENTRIES=$(efibootmgr | grep -iE "Jambu Dual Boot|Nexus Dual Boot|rEFInd Boot Manager" | sed -E 's/Boot([0-9A-Fa-f]+).*/\1/' || true)
     for bnum in ${EXISTING_BOOT_ENTRIES}; do
         echo -e "[*] Removendo entrada Boot${bnum} da NVRAM..."
         efibootmgr -b "${bnum}" -B >/dev/null 2>&1 || true
@@ -70,7 +73,7 @@ if [[ -f "${ESP_MOUNT}/EFI/BOOT/BOOTX64.EFI.orig" ]]; then
 fi
 
 # 4. Remover arquivos do diretório isolado e resíduos de refind padrão
-for d in "${TARGET_DIR}" "${ESP_MOUNT}/EFI/refind"; do
+for d in "${TARGET_DIR}" "${LEGACY_DIR}" "${ESP_MOUNT}/EFI/refind"; do
     if [[ -d "${d}" ]]; then
         echo -e "[*] Removendo diretório ${d}..."
         rm -rf "${d}"
@@ -79,12 +82,15 @@ for d in "${TARGET_DIR}" "${ESP_MOUNT}/EFI/refind"; do
 done
 
 # 5. Restaurar configuração original do GRUB se foi silenciado pelo instalador
-if [[ -f "/etc/default/grub.nexus-orig" ]] && command -v update-grub >/dev/null 2>&1; then
-    echo -e "[*] Restaurando /etc/default/grub original..."
-    mv -f "/etc/default/grub.nexus-orig" "/etc/default/grub"
-    update-grub >/dev/null 2>&1 || true
-    echo -e "  [+] Configuração original do GRUB restaurada."
-fi
+for orig_grub in "/etc/default/grub.jambu-orig" "/etc/default/grub.nexus-orig"; do
+    if [[ -f "${orig_grub}" ]] && command -v update-grub >/dev/null 2>&1; then
+        echo -e "[*] Restaurando /etc/default/grub original..."
+        mv -f "${orig_grub}" "/etc/default/grub"
+        update-grub >/dev/null 2>&1 || true
+        echo -e "  [+] Configuração original do GRUB restaurada."
+        break
+    fi
+done
 
 echo -e "\n${BLUE}==========================================================${NC}"
 echo -e "  ${GREEN}✅ DESINSTALAÇÃO CONCLUÍDA!${NC}"

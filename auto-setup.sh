@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ◈ NEXUS DUAL BOOT ◈ — Auto-Discovery & Configurator Universal
+# ◈ JAMBU DUAL BOOT ◈ — Auto-Discovery & Configurator Universal
 # Detecta Ubuntu 22.04/24.04/26.04, Fedora, CachyOS, Arch, Mint, Pop!_OS, Debian
 # Detecta Windows 10/11 Pro/Home e compila o refind.conf de alta fidelidade
 # ==============================================================================
@@ -15,7 +15,7 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 echo -e "${BLUE}==========================================================${NC}"
-echo -e "${BLUE}  ◈ NEXUS DUAL BOOT ◈ — Auto-Discovery & Configurator${NC}"
+echo -e "${BLUE}  ◈ JAMBU DUAL BOOT ◈ — Auto-Discovery & Configurator${NC}"
 echo -e "${BLUE}==========================================================${NC}"
 echo -e "\n${GREEN}[*] Executando motor de análise profunda de hardware e SOs...${NC}"
 

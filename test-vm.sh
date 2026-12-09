@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# ⚛️ Nexus Dual Boot — Simulador Visual em VM (QEMU + OVMF)
+# ⚛️ Jambu Dual Boot — Simulador Visual em VM (QEMU + OVMF)
 # Testa a tela, resolução nativa, wallpaper e ícones antes de tocar no hardware.
 # ==============================================================================
 set -euo pipefail
@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 VM_DIR="${SCRIPT_DIR}/vm"
 
 echo "=========================================================="
-echo "  ⚛️ Nexus Dual Boot — Preparando Teste em VM"
+echo "  ⚛️ Jambu Dual Boot — Preparando Teste em VM"
 echo "=========================================================="
 
 # 1. Checa se o pacote refind está instalado
@@ -67,7 +67,7 @@ set timeout=-1
 set default=0
 terminal_output console
 menuentry '>>> ${os^^} - Loader de Teste Alcancado com Sucesso! <<<' { true; }
-menuentry 'Retornar ao menu Nexus Dual Boot' { exit; }
+menuentry 'Retornar ao menu Jambu Dual Boot' { exit; }
 CFG_EOF
   if [[ "${os}" == "ubuntu" ]]; then
     grub-mkstandalone -O x86_64-efi --locales='' --fonts='' \
@@ -81,11 +81,11 @@ done
 # 4. Constrói imagem de disco virtual UEFI de 132MB
 echo "[*] Construindo disco virtual de teste (132MB)..."
 truncate -s 128M "${VM_DIR}/esp.img"
-mkfs.vfat -F 32 -n NEXUS_BOOT "${VM_DIR}/esp.img" >/dev/null
+mkfs.vfat -F 32 -n JAMBU_BOOT "${VM_DIR}/esp.img" >/dev/null
 mcopy -s -i "${VM_DIR}/esp.img" "${VM_DIR}/esp/EFI" ::/
 
 truncate -s 132M "${VM_DIR}/disk.img"
-sgdisk --clear --new=1:2048:+128M --typecode=1:ef00 --change-name=1:NEXUS_BOOT "${VM_DIR}/disk.img" >/dev/null
+sgdisk --clear --new=1:2048:+128M --typecode=1:ef00 --change-name=1:JAMBU_BOOT "${VM_DIR}/disk.img" >/dev/null
 dd if="${VM_DIR}/esp.img" of="${VM_DIR}/disk.img" bs=1M seek=1 conv=notrunc status=none
 
 if [[ -f "${VM_DIR}/OVMF_CODE.fd" ]]; then
@@ -103,7 +103,7 @@ echo "  Dica: Use as setas do teclado para navegar e Enter para testar"
 echo "  Feche a janela do QEMU quando quiser encerrar o teste."
 echo "=========================================================="
 
-qemu-system-x86_64 -name 'Nexus Dual Boot - Simulador Visual' \
+qemu-system-x86_64 -name 'Jambu Dual Boot - Simulador Visual' \
   -machine q35 -accel tcg -m 512 -smp 2 \
   -drive if=pflash,format=raw,readonly=on,file="${OVMF_CODE}" \
   -drive if=pflash,format=raw,file="${VM_DIR}/OVMF_VARS.fd" \
